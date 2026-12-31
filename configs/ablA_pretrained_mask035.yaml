@@ -1,0 +1,8 @@
+_base_: base.yaml
+run:
+  name: ablA_pretrained_mask035
+model:
+  init: pretrained
+  mask_ratio: 0.35
+finetune:
+  lp_init: false

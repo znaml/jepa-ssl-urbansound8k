@@ -1,0 +1,10 @@
+_base_: base.yaml
+run:
+  name: ablB_random_mask035_lpft
+model:
+  init: random
+  mask_ratio: 0.35
+ssl:
+  reuse_run: ablB_random_mask035
+finetune:
+  lp_init: true

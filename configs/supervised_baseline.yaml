@@ -1,0 +1,20 @@
+# Supervised baseline (thesis Section 3.4). Uses the torch-interpolate contrast resize.
+_base_: base.yaml
+run:
+  name: supervised_baseline
+data:
+  contrast_resize: interpolate
+supervised:
+  epochs: 100
+  lr: 0.0003
+  weight_decay: 0.02
+  warmup: 5
+  patience: 25
+  batch_size: 32
+  num_workers: 2
+  label_smoothing: 0.05
+  mixup_alpha: 0.4
+  grad_clip: 1.0
+  drop_path_rate: 0.2
+  torch_threads: 6
+  cudnn_enabled: false      # the thesis run disabled cuDNN; keep false to match

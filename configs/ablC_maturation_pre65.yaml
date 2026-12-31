@@ -1,0 +1,15 @@
+# Maturation curve (Table 4.1): LP at each saved SSL checkpoint.
+# Faithful to the script that produced Table 4.1: 10 probe epochs, no gradient clipping, fp32 eval.
+_base_: base.yaml
+run:
+  name: ablC_maturation_pre65
+model:
+  init: pretrained
+  mask_ratio: 0.65
+probe:
+  epochs: 10
+  grad_clip: null
+  eval_autocast: false
+maturation:
+  source_run: exp1_pretrained_mask065
+  checkpoints: [5, 10, 15, 20, 25, 30, 35, 40]

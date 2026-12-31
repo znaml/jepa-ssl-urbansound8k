@@ -1,0 +1,8 @@
+_base_: base.yaml
+run:
+  name: ablB_random_mask035
+model:
+  init: random
+  mask_ratio: 0.35
+finetune:
+  lp_init: false

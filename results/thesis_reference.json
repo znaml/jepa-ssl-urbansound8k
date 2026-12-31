@@ -1,0 +1,21 @@
+{
+  "_source": "Thesis 'Predictive Latent Self-Distillation for Label-Efficient Environmental Sound Classification on UrbanSound8K', Tables 4.1 and 4.3",
+  "supervised": {"table": "4.3", "val_f1": 0.8704, "test_f1": 0.8930, "test_acc": 0.8865},
+  "checkpoints": [
+    {"id": "exp1_lp",      "kind": "lp", "table": "4.3", "path": "exp1_linear_probe/lp_best.pth",                   "val_f1": 0.7827, "test_f1": 0.8300, "test_acc": 0.8244},
+    {"id": "exp1_lpft",    "kind": "ft", "table": "4.3", "path": "exp1_finetune_LPFT/ft_best.pth",                  "val_f1": 0.8521, "test_f1": 0.8661, "test_acc": 0.8554},
+    {"id": "ablA_lp",      "kind": "lp", "table": "4.3", "path": "lp_pretrained_mask035/lp_best.pth",               "val_f1": 0.7601, "test_f1": 0.8440, "test_acc": 0.8375},
+    {"id": "ablA_direct",  "kind": "ft", "table": "4.3", "path": "ablA_mask_alt_finetune_direct/ft_best.pth",       "val_f1": 0.8712, "test_f1": 0.8862, "test_acc": 0.8781},
+    {"id": "ablA_lpft",    "kind": "ft", "table": "4.3", "path": "ft_lpft_pretrained_mask035/ft_best.pth",          "val_f1": 0.8497, "test_f1": 0.8959, "test_acc": 0.8853},
+    {"id": "ablB_lp",      "kind": "lp", "table": "4.3", "path": "lp_random_mask035/lp_best.pth",                   "val_f1": 0.5226, "test_f1": 0.5602, "test_acc": 0.5806},
+    {"id": "ablB_direct",  "kind": "ft", "table": "4.3", "path": "ablB_random_finetune/ft_best.pth",                "val_f1": 0.7748, "test_f1": 0.7668, "test_acc": 0.7646},
+    {"id": "ablB_lpft",    "kind": "ft", "table": "4.3", "path": "ft_lpft_random_mask035/ft_best.pth",              "val_f1": 0.7821, "test_f1": 0.7773, "test_acc": 0.7838}
+  ],
+  "maturation": {
+    "epochs": [5, 10, 15, 20, 25, 30, 35, 40],
+    "json_tags": {"ablA_pretrained_mask035": "pre35", "ablB_random_mask035": "rand35"},
+    "pre35":  {"val": [0.7973, 0.7846, 0.7719, 0.7647, 0.7752, 0.7678, 0.7485, 0.7539], "test": [0.8509, 0.8438, 0.8484, 0.8223, 0.8248, 0.8307, 0.8360, 0.8315]},
+    "pre65":  {"val": [0.8046, 0.7711, 0.7818, 0.7639, 0.7817, 0.7643, 0.7717, 0.7858], "test": [0.8612, 0.8329, 0.8430, 0.8274, 0.8254, 0.8200, 0.8315, 0.8137]},
+    "rand35": {"val": [0.3458, 0.3974, 0.4217, 0.4178, 0.4482, 0.4659, 0.4734, 0.4787], "test": [0.4710, 0.5022, 0.5321, 0.5220, 0.5203, 0.5358, 0.5389, 0.5442]}
+  }
+}

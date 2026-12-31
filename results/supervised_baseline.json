@@ -1,0 +1,6 @@
+{
+  "label": "Supervised baseline (ParallelAttenNet, 4-channel features)",
+  "val_f1": 0.8704,
+  "test_f1": 0.8930,
+  "params": 989654
+}

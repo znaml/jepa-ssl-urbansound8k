@@ -1,0 +1,63 @@
+# Defaults shared by every experiment. Experiment configs override only what differs.
+run:
+  name: base
+  seed: 42
+  deterministic: false        # false = cudnn.benchmark on CUDA (faster; matches thesis runs)
+
+data:
+  root: data/UrbanSound8K
+  cache_dir: cache
+  sample_rate: 22050
+  max_seconds: 4.0
+  n_fft: 1024
+  hop_length: 256
+  n_mels: 128
+  batch_size: 20
+  contrast_resize: zoom       # zoom (SSL scripts) | interpolate (supervised baseline)
+  num_workers: 4
+  prefetch_factor: 3
+  train_folds: [1, 2, 3, 4, 5, 6, 7, 8]
+  val_fold: 9
+  test_fold: 10
+
+model:
+  init: pretrained            # pretrained | random
+  pretrained_ckpt: checkpoints/supervised_backbone.pth
+  num_classes: 10
+  mask_ratio: 0.65
+
+ssl:
+  epochs: 40
+  lr: 0.0003
+  lr_min_factor: 0.1          # CosineAnnealingLR floor = lr * lr_min_factor
+  weight_decay: 0.02
+  tau_base: 0.990             # EMA momentum at epoch 0
+  tau_max: 0.996              # EMA momentum ceiling
+  grad_clip: 1.0
+  reuse_run: null             # name of another run whose SSL checkpoints to reuse
+
+probe:
+  epochs: 20
+  lr: 0.001
+  weight_decay: 0.0001
+  warmup: 2
+  grad_clip: 1.0              # null disables clipping
+  eval_autocast: true         # false = fp32 evaluation
+  freeze_encoder_bn: false    # false matches thesis runs; true keeps encoder BN in eval mode
+
+finetune:
+  epochs: 35
+  lr: 0.0001
+  head_lr_mult: 10.0
+  weight_decay: 0.02
+  warmup: 3
+  label_smoothing: 0.1
+  mixup_alpha: 0.4
+  grad_clip: 1.0
+  waveform_aug: true
+  spec_aug: true
+  lp_init: true               # true = initialise head from the probe (LP-FT)
+
+maturation:
+  source_run: exp1_pretrained_mask065
+  checkpoints: [5, 10, 15, 20, 25, 30, 35, 40]

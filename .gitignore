@@ -1,0 +1,34 @@
+# Data, caches and outputs (never commit)
+data/
+cache/
+runs/
+checkpoints/
+*.pth
+*.pt
+*.npy
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+
+# Notebooks / IDE / OS
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Thesis build artefacts
+*.aux
+*.log
+*.out
+*.synctex.gz
+*.docx
+~$*

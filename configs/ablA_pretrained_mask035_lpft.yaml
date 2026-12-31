@@ -1,0 +1,10 @@
+_base_: base.yaml
+run:
+  name: ablA_pretrained_mask035_lpft
+model:
+  init: pretrained
+  mask_ratio: 0.35
+ssl:
+  reuse_run: ablA_pretrained_mask035
+finetune:
+  lp_init: true
