@@ -25,7 +25,7 @@ The learned representations are evaluated with:
 - Linear-probe F1 peaks early in SSL training and degrades under aggressive masking for pretrained backbones.
 - Pretrained initialisation is necessary for JEPA refinement at this dataset scale.
 
-Full tables are generated into [`results/tables.md`](results/tables.md) (see [Results](#results)).
+Full tables will be generated into [`results/tables.md`](results/tables.md) (see [Results](#results)).
 
 ## Repository structure
 
@@ -57,7 +57,7 @@ jepa-ssl-urbansound8k/
 ├── results/
 │   ├── supervised_baseline.json  # reference numbers for the supervised anchor
 │   ├── thesis_reference.json     # thesis Tables 4.1 and 4.3 as data (used by the verifier)
-│   └── tables.md                 # generated
+│   └── tables.md                 # will generate after all runs are complete
 ├── checkpoints/                  # supervised_backbone.pth goes here (git-ignored)
 ├── data/                         # UrbanSound8K goes here (git-ignored)
 ├── cache/                        # feature cache (git-ignored, auto-built)
@@ -106,16 +106,14 @@ The loader checks that these sets do not overlap.
 
 ### Supervised backbone checkpoint
 
-The SSL experiments start from the supervised baseline. Either train it:
+The SSL experiments start from the supervised baseline. Train it using:
 
 ```bash
 python scripts/train_supervised.py          # writes runs/supervised_baseline/supervised_baseline_best.pth
 cp runs/supervised_baseline/supervised_baseline_best.pth checkpoints/supervised_backbone.pth
 ```
 
-or place your existing thesis checkpoint at `checkpoints/supervised_backbone.pth`. The baseline keeps the thesis
-settings: cuDNN disabled, no AMP, epoch-dependent SpecAugment, RoomSimulator augmentation (needs `pyroomacoustics`),
-and the `interpolate` contrast resize.
+The baseline keeps the thesis settings: cuDNN disabled, no AMP, epoch-dependent SpecAugment, RoomSimulator augmentation (needs `pyroomacoustics`), and the `interpolate` contrast resize.
 
 ## Quick start
 
@@ -158,8 +156,7 @@ python scripts/make_tables.py --runs-root runs --out results/tables.md
 | `ablC_maturation_rand35` | random | 0.35 | `ablB_random_mask035` ep005–ep040 | 10-epoch LP at each checkpoint | n/a |
 
 The two `_lpft` variants reuse the SSL checkpoints of their parent run and differ only in
-whether fine-tuning is initialised from the linear-probe head. Report whichever variant matches your
-thesis tables.
+whether fine-tuning is initialised from the linear-probe head.
 
 ## Command-line reference
 
