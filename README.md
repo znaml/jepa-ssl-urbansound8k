@@ -3,8 +3,7 @@
 Predictive latent self-distillation (JEPA-style self-supervised learning) for
 environmental sound classification on [UrbanSound8K](https://urbansounddataset.weebly.com/urbansound8k.html).
 
-> **Thesis:** *When Does Self-Supervised Learning Help? Predictive Latent
-> Self-Distillation for Label-Efficient Environmental Sound Classification on UrbanSound8K*
+> **Thesis:** *Predictive Latent Self-Distillation for Label-Efficient Environmental Sound Classification on UrbanSound8K*
 > (MSc Data Science, Savitribai Phule Pune University)
 
 ## Overview
