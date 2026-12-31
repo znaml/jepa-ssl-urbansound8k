@@ -1,7 +1,7 @@
 # jepa-ssl-urbansound8k
 
-**Code Archive:** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.CODE_ID.svg)](https://doi.org/10.5281/zenodo.25828876)  
-**Thesis PDF (56 pages):** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.THESIS_ID.svg)](https://doi.org/10.5281/zenodo.THESIS_ID)
+**Code Archive:** [![DOI](https://zenodo.org/badge/github/1519220028.svg)](https://doi.org/10.5281/zenodo.25828876)
+**Thesis PDF (56 pages):** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.THESIS_ID.svg)](https://doi.org/10.5281/zenodo.10.5281/zenodo.25828877)
 
 # JEPA-SSL for Label-Efficient Environmental Sound Classification
 
